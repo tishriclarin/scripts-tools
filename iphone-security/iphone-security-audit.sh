@@ -84,17 +84,7 @@ case "$profile" in
   ultra) jq -n '{passcode:"strong_alphanumeric",two_factor_authentication:true,stolen_device_protection:true,lockdown_mode:true,app_installation:"blocked",plain_http:"block",tls_minimum:"1.3",unapproved_profiles:"blocked"}' > "$work/policy.json";;
 esac
 # Only explicit verified native-export observations count. Unchecked => unavailable.
-jq --slurpfile policy "$work/policy.json" '
- .policy = $policy[0]
- | .strict_review = ($policy[0] | with_entries(
-   .key as $key | .value as $want |
-   .value = (
-     if $want == "unchanged" or $want == "audit" then "not_applicable"
-     elif (.native_export.observations[$key] // null) == null then "unavailable"
-     else "unavailable" end
-   )))
-' "$work/settings.json" > "$work/merged"
-# jq scope above does not have original native_export inside with_entries: use safe explicit status evidence.
+# Evaluate verified native-export observations against desired policy; unknown is never a pass.
 jq --slurpfile policy "$work/policy.json" '
  .policy = $policy[0]
  | . as $full
