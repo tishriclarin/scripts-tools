@@ -77,3 +77,7 @@ The XML was checked for structure and its restriction names were checked against
 - [Restrictions schema](https://github.com/apple/device-management/blob/release/mdm/profiles/com.apple.applicationaccess.yaml)
 - [Apple Configurator: add or remove profiles](https://support.apple.com/guide/apple-configurator-mac/cadb67fcd4f/mac)
 - [Introduction to device management profiles](https://support.apple.com/guide/deployment/depc0aadd3fe/web)
+
+## iPhone 18+ automatic security audits (iSH)
+
+For non-interactive, read-only snapshot comparisons with **Default / Mid / High / Ultra** policy baselines, see [AUDIT.md](./AUDIT.md) and [iphone-security-audit.sh](./iphone-security-audit.sh). Native device settings remain unavailable to iSH unless separately exported; the auditor does not apply restrictions.
